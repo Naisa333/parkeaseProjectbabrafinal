@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parkease — Attendant Dashboard</title>
+ 
+</head>
+<body>
+  <div class="dashboard">
+    <header class="topbar">
+      <div class="brand">
+        <p class="brand__title">Attendant Dashboard</p>
+        <p class="brand__subtitle">Live overview for vehicle registration and sign-out.</p>
+      </div>
+
+      <div class="status-grid">
+        <div class="status-card">
+          <p class="status-card__label">Date</p>
+          <p class="status-card__value" id="currentDate">April 16, 2026</p>
+        </div>
+        <div class="status-card">
+          <p class="status-card__label">Time</p>
+          <p class="status-card__value" id="currentTime">09:00 AM</p>
+        </div>
+        <div class="status-card">
+          <p class="status-card__label">Role</p>
+          <p class="status-card__value">Attendant</p>
+        </div>
+      </div>
+
+      <button class="logout-button" id="logoutBtn">Logout</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <h1>Welcome, attendant.</h1>
+          <p>Use the buttons below to register a new vehicle, sign out an existing vehicle, or view the full list of parked vehicles.</p>
+        </div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="card">
+          <h2>Currently Parked</h2>
+          <p class="stat-value" id="currentParked">128</p>
+          <p>Total number of vehicles currently in the lot.</p>
+        </article>
+
+        <article class="card">
+          <h2>Total Parked Vehicles</h2>
+          <p class="stat-value" id="totalParked">392</p>
+          <p>Vehicles parked since the start of the shift.</p>
+        </article>
+
+        <article class="card">
+          <h2>Total Entries</h2>
+          <p class="stat-value" id="totalEntries">428</p>
+          <p>All arrivals recorded today, including outgoing vehicles.</p>
+        </article>
+      </section>
+
+      <div class="section-header">
+        <h2>Quick actions</h2>
+        <p>Access the most important attendant tools quickly.</p>
+      </div>
+
+      <section class="actions">
+        <a class="action-button" href="register.html">Register Vehicle</a>
+        <a class="action-button secondary" href="signout.html">Vehicle Sign Out</a>
+        <a class="action-button secondary" href="reports.html">View All Vehicles</a>
+      </section>
+
+      <section class="details-card">
+        <div>
+          <h3>Shift summary</h3>
+          <p>Keep this dashboard open while you work. Tap "View All Vehicles" to inspect the full parking list, then use register or sign-out as needed.</p>
+        </div>
+        <button class="small-button" id="refreshBtn">Refresh counts</button>
+      </section>
+    </main>
+  </div>
+
+ 
+
+    

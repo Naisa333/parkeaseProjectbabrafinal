@@ -1,0 +1,39 @@
+extends layout
+
+block content
+  .container.mt-5
+    .row.mb-4
+      .col-12
+        h1.text-center.text-primary Battery List
+        p.text-center.text-muted Battery types, sizes, and supported vehicle categories.
+
+    .row
+      .col-12
+        .card
+          .card-header.bg-dark.text-white
+            h5.mb-0 Battery Inventory
+
+          .card-body.p-0
+            table.table.table-hover.table-bordered.mb-0
+              thead.table-dark
+                tr
+                  th(scope='col') #
+                  th(scope='col') Battery Type
+                  th(scope='col') Size
+                  th(scope='col') Notes
+
+              tbody
+                if batteries && batteries.length > 0
+                  each battery, index in batteries
+                    tr
+                      th(scope='row') #{index + 1}
+                      td #{battery.batteryType || 'N/A'}
+                      td #{battery.batterySize || 'N/A'}
+                      td #{battery.notes || 'N/A'}
+                else
+                  tr
+                    td.text-center(colspan='4') No battery records found
+
+    .row.mt-4
+      .col-12.text-end
+        a.btn.btn-outline-secondary(href='/') Back to Home

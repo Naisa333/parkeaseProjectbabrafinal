@@ -1,0 +1,51 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title Manager Dashboard - ParkEase
+
+    // Bootstrap CSS
+    link(rel="stylesheet", href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css")
+
+  body.bg-light
+
+    .container.py-5
+      .row.mb-4
+        .col
+          h2.text-center.text-primary Manager Dashboard
+          p.text-center.text-muted Welcome to ParkEase management panel
+
+      .row.g-4.justify-content-center
+
+        // Sell Batteries and Hire Batteries
+        .col-md-4
+          .card.shadow-sm.border-0
+            .card-body.text-center
+              h5.card-title Sell Batteries and Hire Batteries
+              p.card-text Manage battery sales and transactions
+              a.btn.btn-success.w-100(href="/batteryServices") Sell Batteries
+
+        // Battery Stock
+        .col-md-4
+          .card.shadow-sm.border-0
+            .card-body.text-center
+              h5.card-title Battery Stock
+              p.card-text Manage and track battery inventory
+              a.btn.btn-warning.w-100(href="/batteryStock") View Battery Stock
+
+        // Tyre Clinic
+        .col-md-4
+          .card.shadow-sm.border-0
+            .card-body.text-center
+              h5.card-title Tyre Clinic
+              p.card-text Operate tyre services and maintenance
+              a.btn.btn-info.w-100(href="/tyreclinic") Open Tyre Clinic
+
+      // Logout Section
+      .row.mt-5
+        .col.text-center
+          a.btn.btn-danger.px-5(href="/logout") Log Out
+
+    // Bootstrap JS (optional)
+    script(src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js")

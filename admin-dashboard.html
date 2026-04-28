@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parkease Dashboard</title>
+
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div>
+        <div class="sidebar__brand">
+          <div class="sidebar__logo" aria-hidden="true">P</div>
+          <div class="sidebar__brand-text">Parkease</div>
+        </div>
+
+        <nav class="nav" aria-label="Primary">
+          <button class="nav__link active" data-nav="dashboard">
+            <span>Dashboard</span>
+          </button>
+          <button class="nav__link" data-nav="register" onclick="location.href='register.html'">
+            <span>Register</span>
+          </button>
+          <button class="nav__link" data-nav="reports">
+            <span>Reports</span>
+          </button>
+          <button class="nav__link" data-nav="settings">
+            <span>Settings</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar__user">
+        <p class="sidebar__user-name" id="userName">Attendant</p>
+        <p class="sidebar__user-role" id="userRole">Parking Attendant</p>
+      </div>
+    </aside>
+
+    <div class="content">
+      <header class="topbar">
+        <div class="topbar__left">
+          <div class="search" role="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10 18a8 8 0 1 1 5.3-2.1l4.8 4.8a1 1 0 0 1-1.4 1.4l-4.8-4.8A8 8 0 0 1 10 18zm0-14a6 6 0 1 0 0 12a6 6 0 0 0 0-12z" />
+            </svg>
+            <input id="search" type="search" placeholder="Search arrivals" aria-label="Search arrivals" />
+          </div>
+        </div>
+
+        <div class="topbar__meta">
+          <span title="Shift schedule">
+            <strong>Shift</strong>
+            <span id="shiftTime">07:00 → 15:00</span>
+          </span>
+          <button id="notifications" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2a6 6 0 0 0-6 6v4c0 .83-.67 1.5-1.5 1.5S3 12.83 3 12v-1a1 1 0 0 0-2 0v1c0 1.65 1.35 3 3 3h1v1c0 2.76 2.24 5 5 5h4a5 5 0 0 0 5-5v-1h1c1.65 0 3-1.35 3-3v-1a1 1 0 1 0-2 0v1c0 .83-.67 1.5-1.5 1.5S18 12.83 18 12v-4a6 6 0 0 0-6-6zm0 20a3 3 0 0 1-2.83-2h5.66A3 3 0 0 1 12 22z" />
+            </svg>
+          </button>
+          <button id="logoutBtn" aria-label="Sign out">Sign out</button>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="grid grid--3" aria-label="Stats">
+          <article class="card">
+            <p class="card__title">Total Vehicles Parked</p>
+            <p class="card__value" id="vehiclesCount">142</p>
+            <p class="stat__meta">Active vehicles in the lot</p>
+          </article>
+
+          <article class="card">
+            <p class="card__title">Today's Revenue</p>
+            <p class="card__value">UGX 450,000</p>
+            <p class="stat__meta">Sales counted for today</p>
+          </article>
+
+          <article class="card">
+            <p class="card__title">Available Slots</p>
+            <p class="card__value" id="freeSlots">58</p>
+            <div class="progress" aria-label="Occupancy progress">
+              <div class="progress__bar" id="occupancyBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+            </div>
+            <p class="stat__meta"><span id="occupancyLabel">Occupancy: 71%</span></p>
+          </article>
+        </section>
+
+        <section class="quick" aria-label="Quick actions">
+          <button class="quick__btn" id="btnArrival">
+            <span>Register arrival</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 15h-2v-5H6v-2h5V7h2v3h5v2h-5z" />
+            </svg>
+          </button>
+
+          <button class="quick__btn" id="btnSignOut">
+            <span>Vehicle sign out</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10 17l5-5-5-5v10zm9-13H5a2 2 0 0 0-2 2v4h2V6h14v12H5v-4H3v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z" />
+            </svg>
+          </button>
+
+          <button class="quick__btn" id="btnPrint">
+            <span>Print daily summary</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 8H5a2 2 0 0 0-2 2v6h4v4h10v-4h4v-6a2 2 0 0 0-2-2zm0 8h-4v4H9v-4H5v-4h14v4zM7 4h10v4H7V4z" />
+            </svg>
+          </button>
+        </section>
+
+        <section class="table-wrap" aria-label="Recent arrivals">
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Plate</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="arrivalsTable">
+              <tr>
+                <td>08:21</td>
+                <td>UAZ-230</td>
+                <td>Sedan</td>
+                <td><span class="badge badge--parked">Parked</span></td>
+                <td>
+                  <div class="actions-menu">
+                    <button aria-label="More actions">⋮</button>
+                    <div class="menu" role="menu">
+                      <button type="button" data-action="details">View details</button>
+                      <button type="button" data-action="signout">Sign out</button>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>08:12</td>
+                <td>KBX-112</td>
+                <td>Pickup</td>
+                <td><span class="badge badge--parked">Parked</span></td>
+                <td>
+                  <div class="actions-menu">
+                    <button aria-label="More actions">⋮</button>
+                    <div class="menu" role="menu">
+                      <button type="button" data-action="details">View details</button>
+                      <button type="button" data-action="signout">Sign out</button>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>07:47</td>
+                <td>KBG-901</td>
+                <td>Van</td>
+                <td><span class="badge badge--signed">Signed out</span></td>
+                <td>
+                  <div class="actions-menu">
+                    <button aria-label="More actions">⋮</button>
+                    <div class="menu" role="menu">
+                      <button type="button" data-action="details">View details</button>
+                      <button type="button" data-action="signout">Sign out</button>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+doctype html
+head
+  meta(charset='UTF-8')
+  meta(name='viewport' content='width=device-width, initial-scale=1.0')
+  title Parkease &mdash; Vehicle Registration
+  link(rel='stylesheet' href='/css/register.css')    
+header
+  .logo Parkease
+  nav
+    a(href='dashboard.html') Dashboard
+    a.active(href='register.html') Registration
+    a(href='reports.html') Reports
+    a(href='signout.html') Sign out
+  #profileInfo.profile User
+main
+  h1.heading Vehicle Registration
+  .row
+    section.card
+      h2 Driver information
+      form(method="post" action='//vehicles/update/${vehicle.-id}') 
+      .field
+        label(for='driverName') Driver name
+        input#driverName(type='text' placeholder='e.g. Peter Okello' name='driverName' value=vehicle.driverName')
+        .hint Start with a capital letter. No numbers.
+        #driverNameError.error
+      .field
+        label(for='phone') Phone number
+        input#phone(type='tel' placeholder='+256 700 000000' name='phone' value=vehicle.phone)
+        .hint Uganda format: +256XXXXXXXXX or 07XX/06XX.
+        #phoneError.error
+    section.card
+      h2 Vehicle information
+      .field
+        label(for='vehicleType') Vehicle type
+        select#vehicleType
+          option(value='') Select a type
+          option(value='truck' selected=vehicle.Vehicle type===truck)  Truck
+          option(value='personal'selected=vehicle.Vehicle type===personal car) Personal car
+          option(value='taxi'selected=vehicle.Vehicle type===Taxi) Taxi
+          option(value='coaster'selected=vehicle.Vehicle type===Coaster) Coaster
+          option(value='boda'selected=vehicle.Vehicle type===Boda-boda) Boda-boda
+        #vehicleTypeError.error
+      .field.input-with-icon
+        label(for='numberPlate') Number plate name='numberplate'
+        span.input-group-icon #
+        input#numberPlate(type='text' placeholder='UBA 123X' name='numberPlate'value=vehicle.numberplate)
+        .hint Starts with U, max 7 chars total, alphanumeric.
+        #numberPlateError.error
+      .field
+        label(for='vehicleModel') Vehicle model + color
+        input#vehicleModel(type='text' placeholder='e.g. Toyota Prado – White' name='vehicleModel'value=vehicle.vehiclemodel disabled) 
+        #vehicleModelError.error
+      #ninField.field(style='display: none;')
+       
+      .buttons
+        button#clearBtn.btn.btn-secondary(type='button') Clear form
+        button#submitBtn.btn.btn-primary(type='button') Register
+      
+         button#submitBtn.btn.btn-secondary(type='button') submit
+aside.floating(aria-label='Quick tips')
+ 
+footer
+  .footer-line
+    span System v1.0
+    span#sessionInfo Session started: --
+     
+script(src='/js/register.js')
+

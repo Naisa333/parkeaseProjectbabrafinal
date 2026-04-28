@@ -169,3 +169,51 @@ function setupLogout() {
 }
 
 start();
+
+attendantDashboard.js
+ <script>
+    const currentDate = document.getElementById('currentDate');
+    const currentTime = document.getElementById('currentTime');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const refreshBtn = document.getElementById('refreshBtn');
+    const stats = {
+      currentParked: document.getElementById('currentParked'),
+      totalParked: document.getElementById('totalParked'),
+      totalEntries: document.getElementById('totalEntries'),
+    };
+
+    const sampleData = {
+      currentParked: 128,
+      totalParked: 392,
+      totalEntries: 428,
+    };
+
+  function updateClock() {
+      const now = new Date();
+      const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      currentDate.textContent = now.toLocaleDateString(undefined, dateOptions);
+      currentTime.textContent = now.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit', second: '2-digit' });
+    }
+
+    function updateStats() {
+      stats.currentParked.textContent = sampleData.currentParked;
+      stats.totalParked.textContent = sampleData.totalParked;
+      stats.totalEntries.textContent = sampleData.totalEntries;
+    }
+
+    logoutBtn.addEventListener('click', () => {
+      window.location.href = 'index.html';
+    });
+
+    refreshBtn.addEventListener('click', () => {
+      updateStats();
+      alert('Dashboard counts refreshed.');
+    });
+
+    updateClock();
+    updateStats();
+    setInterval(updateClock, 1000);
+    </script>
+  
+    
+

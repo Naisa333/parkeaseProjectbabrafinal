@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parkease — Tyre Sales</title>
+  
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Tyre Sales</h1>
+      <p>Sell tyres with customer details, stock tracking and payment status.</p>
+    </header>
+
+    <div class="body">
+      <form id="tyreForm" autocomplete="off">
+        <div class="form-grid">
+          <div class="field">
+            <label for="customerName">Customer name</label>
+            <input type="text" id="customerName" name="customerName" placeholder="John Doe" required />
+          </div>
+          <div class="field">
+            <label for="phoneNumber">Phone number</label>
+            <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="+256700000000" required />
+          </div>
+          <div class="field">
+            <label for="tyreType">Tyre type</label>
+            <select id="tyreType" name="tyreType" required>
+              <option value="">Select tyre</option>
+              <option value="joyroad">Joyroad 234/55R</option>
+              <option value="linglong">Linglong 234/55R</option>
+              <option value="dunlop">Dunlop 215/60R19</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="paymentStatus">Payment status</label>
+            <select id="paymentStatus" name="paymentStatus" required>
+              <option value="">Select status</option>
+              <option value="paid">Paid</option>
+              <option value="pending">Pending</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="price">Price</label>
+            <input type="text" id="price" name="price" readonly value="UGX 0" />
+          </div>
+          <div class="field">
+            <label for="stock">Stock available</label>
+            <input type="text" id="stock" name="stock" readonly value="0" />
+          </div>
+        </div>
+
+        <div class="summary">
+          <div class="summary-card">
+            <span>Tyre brand</span>
+            <span id="brandName">—</span>
+          </div>
+          <div class="summary-card">
+            <span>Size</span>
+            <span id="sizeValue">—</span>
+          </div>
+          <div class="summary-card">
+            <span>Price</span>
+            <span id="priceValue">UGX 0</span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn-primary">Submit sale</button>
+          <button type="button" class="btn-secondary" id="resetBtn">Reset</button>
+        </div>
+      </form>
+
+      <section class="history">
+        <h2 style="margin:0 0 14px; font-size:1.1rem; color: var(--text);">Sales history</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Phone</th>
+              <th>Tyre</th>
+              <th>Price</th>
+              <th>Stock</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="historyTable">
+            <tr>
+              <td>Jane Akello</td>
+              <td>+256771234567</td>
+              <td>Joyroad 234/55R</td>
+              <td>UGX 220,000</td>
+              <td>12</td>
+              <td><span class="status-badge status-paid">Paid</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </div>
+
+  <script src="tyre-sales.js"></script>
+</body>
+</html>

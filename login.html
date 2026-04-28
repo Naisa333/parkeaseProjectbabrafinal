@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParkEase - Vehicle Sign Out</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Vehicle Sign-Out</h4>
+        </div>
+        <div class="card-body">
+
+            <form id="signOutForm">
+                
+                <!-- Number Plate -->
+                <div class="mb-3">
+                    <label class="form-label">Vehicle Number Plate</label>
+                    <input type="text" class="form-control" id="plate" placeholder="e.g UBA 123A" required>
+                </div>
+
+                <!-- Driver Name -->
+                <div class="mb-3">
+                    <label class="form-label">Driver Name</label>
+                    <input type="text" class="form-control" id="driver" placeholder="Enter driver name" required>
+                </div>
+
+                <!-- Date & Time -->
+                <div class="mb-3">
+                    <label class="form-label">Sign-Out Date & Time</label>
+                    <input type="text" class="form-control" id="datetime" readonly>
+                </div>
+
+                <!-- Submit -->
+                <button type="submit" class="btn btn-success w-100">Sign Out Vehicle</button>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Table to show signed out vehicles -->
+    <div class="mt-5">
+        <h5>Signed Out Vehicles</h5>
+        <table class="table table-bordered table-striped mt-3">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Number Plate</th>
+                    <th>Driver</th>
+                    <th>Date & Time</th>
+                </tr>
+            </thead>
+            <tbody id="recordsTable"></tbody>
+        </table>
+    </div>
+</div>
+
+<!-- JavaScript -->
+<script>
+    // Set local date & time automatically
+    function updateDateTime() {
+        const now = new Date();
+        document.getElementById("datetime").value = now.toLocaleString();
+    }
+
+    updateDateTime();
+
+    // Handle form submission
+    let count = 1;
+    document.getElementById("signOutForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        let plate = document.getElementById("plate").value;
+        let driver = document.getElementById("driver").value;
+        let datetime = document.getElementById("datetime").value;
+
+        let table = document.getElementById("recordsTable");
+
+        let row = `
+            <tr>
+                <td>${count++}</td>
+                <td>${plate}</td>
+                <td>${driver}</td>
+                <td>${datetime}</td>
+            </tr>
+        `;
+
+        table.innerHTML += row;
+
+        // Reset form
+        document.getElementById("signOutForm").reset();
+        updateDateTime();
+    });
+</script>
+
+</body>
+</html>

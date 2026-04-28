@@ -1,0 +1,43 @@
+doctype html
+html
+  head
+    meta(charset='UTF-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1.0')
+    title ParkEase — Confirm Sign Out
+
+    // Bootstrap CSS
+    link(
+      href='https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css'
+      rel='stylesheet'
+    )
+
+    link(rel='stylesheet', href='/css/style.css')
+
+  body.bg-light
+
+    .container.min-vh-100.d-flex.justify-content-center.align-items-center
+      .card.shadow-lg.p-4(style='max-width: 500px; width: 100%;')
+
+        // Header
+        .text-center.mb-4
+          h2.fw-bold Vehicle Signout
+          p.text-muted Enter receipt to signOut.
+        // Form
+        form#loginForm(method='post', action='/signout/verify')
+
+          .mb-3
+            label.form-label(for='receiptNumber') Receipt Number
+            input.form-control#receiptNumber(type='text', placeholder='e.g RCPT-abcd123' ,name='receiptNumber', required)
+
+          
+          button.btn.btn-primary.w-100(href='/signout/confirm') verify receipt
+    // Scripts
+    script.
+      // Auto-fill current local time
+      document.addEventListener("DOMContentLoaded", function() {
+        const now = new Date();
+        document.getElementById("signoutTime").value = now.toLocaleString();
+      });
+
+    script(src='https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js')
+    script(src='/js/auth.js')

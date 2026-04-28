@@ -1,0 +1,199 @@
+doctype html
+html(lang='en')
+  head
+    meta(charset='UTF-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1.0')
+    title ParkEase — Vehicle Registration
+
+    link(
+      href='https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css'
+      rel='stylesheet'
+    )
+
+  body
+
+    // ✅ TOP NAVBAR
+    nav.navbar.navbar-dark.bg-dark
+      .container-fluid
+        span.navbar-brand.mb-0.h1 ParkEase
+
+    .d-flex
+
+      // SIDEBAR
+      .bg-dark.text-white.p-3(style='width: 240px; min-height: 100vh;')
+
+        ul.nav.nav-pills.flex-column.mb-auto
+          li.nav-item
+            a.nav-link.text-white(href='/vehicleList') Vehicle List
+
+          li.nav-item
+            a.nav-link.text-white(href='/attendantDashboard') Attendant Dashboard
+
+        hr
+
+        form(action='/registerVehicle', method='POST')
+          button.btn.btn-danger.w-100(type='submit') Logout
+
+      //  MAIN CONTENT
+      .flex-grow-1.bg-light.p-4
+        .container
+          .row.justify-content-center
+            .col-lg-8
+
+              .card.shadow-lg.border-0
+                .card-body.p-4
+
+                  h3.text-center.fw-bold.mb-2 Vehicle Registration
+                  p.text-center.text-muted.mb-4 Register incoming vehicles easily
+
+                  form#vehicleForm(method='POST', action='/registerVehicle')
+
+                    // Driver Info
+                    h5.mb-3.text-primary Driver Information
+                    .row
+                      .col-md-6.mb-3
+                        label.form-label Driver Name
+                        input.form-control#driverName(type='text', name='driverName')
+                        .invalid-feedback#driverNameError
+
+                      .col-md-6.mb-3
+                        label.form-label Phone Number
+                        input.form-control#phone(type='tel', name='phone')
+                        .invalid-feedback#phoneError
+
+                    // Vehicle Info
+                    h5.mb-3.text-primary.mt-3 Vehicle Information
+                    .row
+                      .col-md-6.mb-3
+                        label.form-label Vehicle Type
+                        select.form-select#vehicleType(name='vehicleType')
+                          option(value='') Select type
+                          option(value='boda') Boda-boda
+                          option(value='taxi') Taxi
+                          option(value='personal') Personal Car
+                          option(value='truck') Truck
+                        .invalid-feedback#vehicleTypeError
+
+                      .col-md-6.mb-3
+                        label.form-label Number Plate
+                        input.form-control#numberPlate(type='text', name='numberPlate')
+                        .invalid-feedback#numberPlateError
+
+                    .row
+                      .col-md-6.mb-3
+                        label.form-label Vehicle Model
+                        input.form-control#vehicleModel(type='text', name='vehicleModel')
+                        .invalid-feedback#vehicleModelError
+
+                      #ninField.col-md-6.mb-3(style='display:none;')
+                        label.form-label NIN
+                        input.form-control#nin(type='text', name='nin')
+                        .invalid-feedback#ninError
+
+                    // Buttons
+                    .d-flex.gap-2.mt-4
+                      button.btn.btn-secondary.w-50(type='reset') Clear
+                      button.btn.btn-primary.w-50(type='submit') Register
+
+    //  JAVASCRIPT 
+    script.
+      const formEl = document.getElementById("vehicleForm");
+
+      const form = {
+        driverName: document.getElementById("driverName"),
+        phone: document.getElementById("phone"),
+        vehicleType: document.getElementById("vehicleType"),
+        numberPlate: document.getElementById("numberPlate"),
+        vehicleModel: document.getElementById("vehicleModel"),
+        nin: document.getElementById("nin"),
+        ninField: document.getElementById("ninField")
+      };
+
+      function setInvalid(input, message) {
+        input.classList.add("is-invalid");
+        const errorEl = document.getElementById(input.id + "Error");
+        if (errorEl) errorEl.textContent = message;
+      }
+
+      function clearAllErrors() {
+        document.querySelectorAll(".form-control, .form-select").forEach(el => {
+          el.classList.remove("is-invalid");
+        });
+      }
+
+      function validateName(v) {
+        return /^[A-Z][a-zA-Z ]+$/.test(v) ? "" : "Start with capital, no numbers";
+      }
+
+      function validatePhone(v) {
+        return (/^\+256\d{9}$/.test(v) || /^0[67]\d{8}$/.test(v)) ? "" : "Invalid Uganda number";
+      }
+
+      function validatePlate(v) {
+        return /^U[A-Z0-9 ]{1,6}$/.test(v.toUpperCase()) ? "" : "Invalid plate (start with U)";
+      }
+
+      function validateRequired(v) {
+        return v ? "" : "This field is required";
+      }
+
+      function updateNIN() {
+        form.ninField.style.display = form.vehicleType.value === "boda" ? "block" : "none";
+      }
+
+      form.vehicleType.addEventListener("change", updateNIN);
+
+      formEl.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        clearAllErrors();
+
+        const values = {
+          driverName: form.driverName.value.trim(),
+          phone: form.phone.value.trim(),
+          vehicleType: form.vehicleType.value,
+          numberPlate: form.numberPlate.value.trim(),
+          vehicleModel: form.vehicleModel.value.trim(),
+          nin: form.nin.value.trim()
+        };
+
+        const errors = {
+          driverName: validateName(values.driverName),
+          phone: validatePhone(values.phone),
+          vehicleType: validateRequired(values.vehicleType),
+          numberPlate: validatePlate(values.numberPlate),
+          vehicleModel: validateRequired(values.vehicleModel),
+          nin: values.vehicleType === "boda" ? validateRequired(values.nin) : ""
+        };
+
+        let hasError = false;
+
+        Object.entries(errors).forEach(([field, msg]) => {
+          if (msg) {
+            hasError = true;
+            setInvalid(form[field], msg);
+          }
+        });
+
+        if (hasError) return;
+
+        try {
+          const res = await fetch("/registerVehicle", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(values)
+          });
+
+          if (res.ok) {
+            alert("Vehicle registered successfully!");
+            formEl.reset();
+            updateNIN();
+          } else {
+            alert("Error saving vehicle");
+          }
+
+        } catch (err) {
+          alert("Network error");
+        }
+      });
+
+    script(src='https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js')

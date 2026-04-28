@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parkease — Battery Sales</title>
+   
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">Parkease</a>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="login.html">Login</a></li>
+        <li><a href="admin-dashboard.html">Dashboard</a></li>
+        <li><a href="battery-hire.html">Battery Hire</a></li>
+        <li><a href="battery-sales.html" class="active">Battery Sales</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="page">
+    <header>
+      <h1>Battery Sales</h1>
+      <p>Enter customer details, select battery type, and set payment status.</p>
+    </header>
+
+    <form id="batteryForm" autocomplete="off">
+      <div class="field">
+        <label for="customerName">Customer name</label>
+        <input type="text" id="customerName" name="customerName" placeholder="Enter customer name" required />
+      </div>
+
+      <div class="field">
+        <label for="batteryType">Battery type</label>
+        <select id="batteryType" name="batteryType" required>
+          <option value="">Select battery type</option>
+          <option value="n50">N50 — Price UGX 220,000</option>
+          <option value="n70">N70 (Exide) — Price UGX 300,000</option>
+          <option value="n100">N100 (Bosch) — Price UGX 650,000</option>
+        </select>
+      </div>
+
+      <div class="price-box" aria-live="polite">
+        <span>Selected price</span>
+        <span id="batteryPrice">UGX 0</span>
+      </div>
+
+      <div class="field">
+        <label for="paymentStatus">Payment status</label>
+        <select id="paymentStatus" name="paymentStatus" required>
+          <option value="">Select status</option>
+          <option value="paid">Paid</option>
+          <option value="pending">Pending</option>
+        </select>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn-primary">Submit sale</button>
+        <button type="button" class="btn-secondary" id="resetBtn">Reset</button>
+      </div>
+
+      <p class="note">Prices are fixed: N50 UGX 220,000; N70 Exide UGX 300,000; N100 Bosch UGX 650,000.</p>
+    </form>
+  </div>
+
+  <script src="battery.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+doctype html
+html
+  head
+    meta(charset='UTF-8')
+    meta(name='viewport' content='width=device-width, initial-scale=1.0')
+    title ParkEase Receipt
+
+    link(
+      href='https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css'
+      rel='stylesheet'
+    )
+
+  body.bg-light
+
+    // Navbar
+    nav.navbar.navbar-expand-lg.navbar-dark.bg-dark
+      .container-fluid
+        a.navbar-brand.text-white(href='#') ParkEase
+
+    // Main Content
+    .container.min-vh-100.d-flex.justify-content-center.align-items-center
+      .card.shadow-lg.border-0.rounded-4(style='max-width: 500px; width: 100%;')
+        .card-body.p-5
+
+          h2.text-center.fw-bold.mb-2 ParkEase
+          p.text-center.text-muted.mb-4 Your smart parking solution
+
+          h5.fw-bold.text-uppercase Receipt
+          p.mb-3.font-monospace= record.receiptNumber
+
+          // Transaction details
+          p
+            span.text-muted Date: 
+            span.fw-semibold= new Date(record.signoutTime).toLocaleDateString()
+
+          p
+            span.text-muted Time Out: 
+            span.fw-semibold= new Date(record.signoutTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+
+          p
+            span.text-muted Vehicle Type: 
+            span.fw-semibold= record.vehicleId.vehicleType
+
+          p
+            span.text-muted Receiver Name: 
+            span.fw-semibold= record.receiverName
+
+          // Financials
+          hr
+          p
+            span.fw-bold.text-uppercase Total Paid: 
+            span.fs-4.fw-bold.text-success UGX #{record.amountPaid.toLocaleString()}
+
+        // Footer note
+        .text-center.mt-3.mb-3
+          p.small.text-muted.mb-1 Thank you for using ParkEase!
+          p.small.text-muted Drive Safely
+
+        // Buttons
+        .card-footer.bg-white.border-0.p-4.pt-0
+          button.btn.btn-primary.w-100.mb-2(onclick='window.print()') Print Receipt
+          a.btn.btn-outline-secondary.w-100(href='/') Back Home
+
+    script(src='https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js')

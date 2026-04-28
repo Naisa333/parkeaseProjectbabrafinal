@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parkease — Battery Hire</title>
+  
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Battery Hire</h1>
+      <p>Capture customer hire details, deposit, duration and view the active hire history.</p>
+    </header>
+
+    <div class="body">
+      <form id="hireForm" autocomplete="off">
+        <div class="form-grid">
+          <div class="field">
+            <label for="customerName">Customer name</label>
+            <input type="text" id="customerName" name="customerName" placeholder="John Doe" required />
+          </div>
+          <div class="field">
+            <label for="phoneNumber">Phone number</label>
+            <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="+256700000000" required />
+          </div>
+          <div class="field">
+            <label for="ninNumber">NIN number</label>
+            <input type="text" id="ninNumber" name="ninNumber" placeholder="CM12345678" required />
+          </div>
+          <div class="field">
+            <label for="quantity">Quantity</label>
+            <input type="number" id="quantity" name="quantity" min="1" value="1" required />
+          </div>
+          <div class="field">
+            <label for="duration">Hire duration (days)</label>
+            <input type="number" id="duration" name="duration" min="1" value="1" required />
+          </div>
+          <div class="field">
+            <label for="depositPaid">Deposit paid</label>
+            <input type="number" id="depositPaid" name="depositPaid" min="0" value="0" required />
+          </div>
+        </div>
+
+        <div class="summary-grid">
+          <div class="summary-card">
+            <span>Total cost</span>
+            <span id="totalCost">UGX 0</span>
+          </div>
+          <div class="summary-card">
+            <span>Rate per day</span>
+            <span id="ratePerDay">UGX 55,000</span>
+          </div>
+          <div class="summary-card">
+            <span>Balance due</span>
+            <span id="balanceDue">UGX 0</span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn-primary">Save hire</button>
+          <button type="button" class="btn-secondary" id="resetBtn">Reset</button>
+        </div>
+      </form>
+
+      <section class="history">
+        <h2 style="margin:0 0 14px; font-size:1.1rem; color: var(--text);">Active Hire History</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Phone</th>
+              <th>NIN</th>
+              <th>Qty</th>
+              <th>Days</th>
+              <th>Total</th>
+              <th>Deposit</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="historyTable">
+            <tr>
+              <td>Jane Akello</td>
+              <td>+256771234567</td>
+              <td>CM87654321</td>
+              <td>2</td>
+              <td>5</td>
+              <td>UGX 550,000</td>
+              <td>UGX 200,000</td>
+              <td><span class="status-badge status-pending">Pending</span></td>
+            </tr>
+            <tr>
+              <td>David Kato</td>
+              <td>+256700567890</td>
+              <td>CM11223344</td>
+              <td>1</td>
+              <td>3</td>
+              <td>UGX 330,000</td>
+              <td>UGX 100,000</td>
+              <td><span class="status-badge status-paid">Paid</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </div>
+
+  <script src="battery-hire.js"></script>
+</body>
+</html>

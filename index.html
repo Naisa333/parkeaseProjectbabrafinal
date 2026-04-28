@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Parkease — Login Page</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parkease - Your Parking and Automotive Solutions</title>
+    <style>
+     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
     :root {
       --brand: #1f4e79;
       --accent: #ffb800;
-      --surface: rgba(210, 216, 228, 0.88);
+      --surface: rgba(22, 24, 29, 0.88);
       --text: #1b1818;
-      --muted: #4b556d;
+      --muted: #7a7f8b;
       --shadow: 0 18px 40px rgba(25, 40, 70, 0.18);
       --gradient-1: #0b1741;
       --gradient-2: #0c244a;
@@ -38,11 +38,12 @@
       margin: 0;
       min-height: 100vh;
       display: flex;
-      align-items: center;
-      justify-content: center;
+      flex-direction: column;
       background: linear-gradient(135deg, #264181 0%, #1b3361 55%, #0c1f3c 100%);
       color: var(--text);
       overflow-x: hidden;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      padding-bottom: 80px; /* Space for fixed footer */
     }
 
     .card {
@@ -105,6 +106,74 @@
       font-size: 0.85rem;
       color: var(--muted);
     }
+
+/* Homepage styles */
+.hero {
+  margin: 20px 0;
+}
+
+.image-gallery {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
+
+.service-image {
+  width: 400px;
+  height: auto;
+  margin: 10px;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+
+.services {
+  margin: 40px 0;
+  text-align: center;
+}
+
+.service-item {
+  margin: 20px 0;
+}
+
+.cta {
+  text-align: center;
+  margin: 40px 0;
+}
+
+.btn-login {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: var(--accent);
+  color: var(--brand);
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+.btn-login:hover {
+  background-color: #e6a600;
+}
+
+header {
+  text-align: center;
+  padding: 20px;
+  color: white;
+}
+
+.hero, .services, .cta {
+  padding: 20px;
+}
+
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  text-align: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+}
 
     input {
       width: 100%;
@@ -186,40 +255,334 @@
         padding: 20px;
       }
     }
+
+    signout css
+    style.
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    :root {
+    --brand: #1f4e79;
+    --brand-2: #06477c;
+    --surface: rgba(255, 255, 255, 0.88);
+    --text: #1c2531;
+    --muted: #556073;
+    --shadow: 0 18px 40px rgba(25, 40, 70, 0.18);
+    --danger: #c42b2b;
+    --success: #1f8a4c;
+    --blue: #0b6dcc;
+    --border: rgba(31, 78, 121, 0.18);
+    --gradient-1: #0b1741;
+    --gradient-2: #0c244a;
+    --gradient-3: #122c54;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    @keyframes float {
+    0%,
+    100% {
+    transform: translateY(0);
+    }
+    50% {
+    transform: translateY(-6px);
+    }
+    }
+    * {
+    box-sizing: border-box;
+    }
+    body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, var(--gradient-2), var(--gradient-1), var(--gradient-3));
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    }
+    header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 22px;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(31, 78, 121, 0.22);
+    gap: 18px;
+    }
+    .header-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex: 1;
+    }
+    .logo {
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 0.5px;
+    font-size: 1.1rem;
+    }
+    .nav {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex: 1;
+    }
+    .nav a {
+    color: var(--brand-2);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 12px;
+    transition: background 120ms ease;
+    }
+    .nav a:hover {
+    background: rgba(31, 78, 121, 0.12);
+    }
+    .search {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(31, 78, 121, 0.25);
+    border-radius: 14px;
+    padding: 10px 12px;
+    }
+    .search input {
+    border: none;
+    outline: none;
+    font-size: 0.95rem;
+    width: 210px;
+    background: transparent;
+    }
+    .search button {
+    border: none;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: var(--brand);
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    }
+    main {
+    flex: 1;
+    padding: 22px;
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 18px;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    }
+    .panel {
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(31, 78, 121, 0.14);
+    }
+    .panel h2 {
+    margin: 0 0 12px;
+    font-size: 1.1rem;
+    color: var(--brand);
+    }
+    .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.82rem;
+    }
+    .badge--pending {
+    background: rgba(255, 165, 0, 0.17);
+    color: #994e00;
+    }
+    .field {
+    margin-bottom: 14px;
+    }
+    label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 6px;
+    }
+    input,
+    select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(31, 78, 121, 0.22);
+    background: #fafbff;
+    outline: none;
+    font-size: 0.95rem;
+    }
+    input:focus,
+    select:focus {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px rgba(31, 78, 121, 0.16);
+    }
+    .details {
+    display: grid;
+    gap: 10px;
+    margin-top: 12px;
+    }
+    .details p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--text);
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    }
+    .details p span:first-child {
+    color: var(--muted);
+    }
+    .highlight {
+    background: rgba(11, 109, 204, 0.12);
+    border-left: 4px solid var(--blue);
+    padding: 10px 12px;
+    border-radius: 12px;
+    margin-top: 12px;
+    }
+    .row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    }
+    .row .field {
+    flex: 1;
+    min-width: 140px;
+    }
+    .actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+    }
+    .btn {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 120ms ease, box-shadow 120ms ease;
+    }
+    .btn-primary {
+    background: var(--brand);
+    color: white;
+    }
+    .btn-secondary {
+    background: rgba(31, 78, 121, 0.14);
+    color: var(--brand);
+    }
+    .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 20px rgba(25, 40, 70, 0.12);
+    }
+    .receipt {
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 18px;
+    padding: 18px;
+    border: 1px solid rgba(31, 78, 121, 0.14);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    height: fit-content;
+    }
+    .receipt__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    }
+    .receipt__title {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--brand);
+    }
+    .receipt__print {
+    border: none;
+    background: rgba(11, 109, 204, 0.16);
+    color: var(--blue);
+    border-radius: 12px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-weight: 600;
+    }
+    .receipt__rows {
+    display: grid;
+    gap: 10px;
+    margin-top: 10px;
+    }
+    .receipt__row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    }
+    .receipt__label {
+    color: var(--muted);
+    }
+    .receipt__value {
+    font-weight: 700;
+    text-align: right;
+    }
+    .receipt__total {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(31, 78, 121, 0.12);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    }
+    .scan {
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px dashed rgba(31, 78, 121, 0.35);
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    }
+    @media (max-width: 960px) {
+    main {
+    grid-template-columns: 1fr;
+    }
+    }
   </style>
 </head>
 <body>
-  <main class="card" aria-label="Parkease login">
-    <div class="brand">
-      <div class="brand__logo" aria-hidden="true">P</div>
-      <div class="brand__name">
-        <h1>Parkease</h1>
-        <p>Parking management &amp; vehicle services</p>
-      </div>
-    </div>
+    <header>
+        <h1>Welcome to Parkease</h1>
+        <p>Your one-stop solution for parking, batteries, and tyres.</p>
+    </header>
 
-    <h2 class="pageTitle">Login Page</h2>
+    <section class="hero">
+        <div class="image-gallery">
+            <img src="public/images/parking-lot.jpg" alt="Parking Lot" class="service-image">
+            <img src="public/images/tyre-clinic.jpg" alt="Tyre Clinic" class="service-image">
+            <img src="public/images/battery-sell.jpg" alt="Battery Sales" class="service-image">
+        </div>
+    </section>
 
-    <div id="error" class="error" role="alert"></div>
+    <section class="services">
+        <h2>Our Services</h2>
+        <div class="service-item">
+            <h3>Parking Day and Night</h3>
+            <p>Secure and convenient parking solutions available 24/7. Park with peace of mind at our facilities.</p>
+        </div>
+        <div class="service-item">
+            <h3>Battery Sell and Hire</h3>
+            <p>Buy or rent high-quality batteries for your vehicle. We offer a wide range of options to keep you powered up.</p>
+        </div>
+        <div class="service-item">
+            <h3>Tyre Sell and Clinic</h3>
+            <p>Purchase new tyres or get professional tyre services including repairs, rotations, and maintenance.</p>
+        </div>
+    </section>
 
-    <form id="loginForm" autocomplete="off">
-      <div>
-        <label for="username">Username</label>
-        <input id="username" name="username" type="text" required autofocus autocomplete="username" />
-      </div>
-      <div>
-        <label for="password">Password</label>
-        <input id="password" name="password" type="password" required autocomplete="current-password" />
-      </div>
-      <div class="actions">
-        <button type="submit">Sign in</button>
-      </div>
-    </form>
+    <section class="cta">
+        <a href="login.html" class="btn-login">Login to Your Account</a>
+    </section>
 
-    <p class="hint">Try <strong>admin/admin123</strong> or <strong>attendant/park2026</strong></p>
-    <p class="hint">New to Parkease? <a href="register.html" style="color: var(--brand); text-decoration: underline;">Register a vehicle</a></p>
-  </main>
-
-  <script src="auth.js"></script>
+    <footer>
+        <p>&copy; 2026 Parkease. All rights reserved.</p>
+    </footer>
 </body>
 </html>

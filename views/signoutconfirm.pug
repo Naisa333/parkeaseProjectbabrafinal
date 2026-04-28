@@ -1,0 +1,93 @@
+doctype html
+html
+  head
+    meta(charset='UTF-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1.0')
+    title ParkEase — Confirm Sign Out
+
+    // Bootstrap CSS
+    link(
+      href='https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css'
+      rel='stylesheet'
+    )
+
+    link(rel='stylesheet', href='/css/style.css')
+
+  body.bg-light
+
+    .container.min-vh-100.d-flex.justify-content-center.align-items-center
+      .card.shadow-lg.p-4(style='max-width: 500px; width: 100%;')
+
+        // Header
+        .text-center.mb-4
+          h2.fw-bold ParkEase
+          p.text-muted Parking management & vehicle services
+
+        h5.text-center.mb-3 Confirm Sign Out
+
+        // Vehicle Info
+        p
+          span.fw-bold Vehicle: 
+          span #{vehicle.vehicleType} (#{vehicle.numberPlate})
+
+        p
+          span.fw-bold Arrival Time: 
+          span= new Date(vehicle.arrivalTime).toLocaleString()
+
+        p
+          span.fw-bold.text-success Amount Due: 
+          span.fw-bold.text-success UGX #{vehicle.fee.toLocaleString()}
+
+        hr
+
+        // Form
+        form#loginForm(method='post', action='/signout/confirm')
+
+          input(type='hidden', name='receiptNumber', value=vehicle.receiptNumber)
+          input(type='hidden', name='vehicleId', value=vehicle._id)
+          input(type='hidden', name='amountPaid', value=vehicle.fee)
+
+          .mb-3
+            label.form-label(for='receiverName') Receiver Name
+            input.form-control#receiverName(type='text', name='receiverName', required)
+
+          .mb-3
+            label.form-label(for='receiverPhone') Phone Number
+            input.form-control#receiverPhone(type='tel', name='receiverPhone', required)
+
+          .mb-3
+            label.form-label(for='receiverNin') NIN Number
+            input.form-control#receiverNin(type='text', name='receiverNin')
+
+          .mb-3
+            label.form-label(for='receiverGender') Gender
+            select.form-select#receiverGender(name='receiverGender')
+              option(value='') Select gender
+              option(value='male') Male
+              option(value='female') Female
+              option(value='other') Other
+
+          .mb-3
+            label.form-label(for='signoutTime') Sign Out Time
+            input.form-control#signoutTime(type='text', name='signoutTime', readonly)
+
+          .mb-3
+            label.form-label(for='vehicleType') Vehicle Type
+            input.form-control#vehicleType(type='text', name='vehicleType', value=vehicle.vehicleType, readonly)
+
+          .mb-3
+            label.form-label(for='numberPlate') Number Plate
+            input.form-control#numberPlate(type='text', name='numberPlate', value=vehicle.numberPlate, readonly)
+
+          button.btn.btn-primary.w-100(type='submit') Confirm Sign Out
+
+    // Scripts
+    script.
+      // Auto-fill current local time
+      document.addEventListener("DOMContentLoaded", function() {
+        const now = new Date();
+        document.getElementById("signoutTime").value = now.toLocaleString();
+      });
+
+    script(src='https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js')
+    script(src='/js/auth.js')

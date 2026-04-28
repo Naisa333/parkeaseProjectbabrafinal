@@ -1,0 +1,97 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title Attendant Dashboard
+    link(rel="stylesheet", href="/styles.css")
+    link(rel="stylesheet", href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css")
+
+  body.bg-light
+    .container-fluid
+      .row
+        // Sidebar
+        nav.col-md-2.d-none.d-md-block.bg-dark.sidebar.text-white.p-3
+          h4.text-center.mb-4 🚗 Dashboard
+          ul.nav.flex-column
+            li.nav-item
+              a.nav-link.text-white(href="#checkin") Check-In Vehicle
+            li.nav-item
+              a.nav-link.text-white(href="#checkout") Check-Out Vehicle
+            li.nav-item
+              a.nav-link.text-white(href="#receipt") Receipts
+
+        // Main Content
+        main.col-md-10.ms-sm-auto.p-4
+          h2.mb-4 Attendant Panel
+
+          // CHECK-IN SECTION
+          section#checkin.card.mb-4.shadow-sm
+            .card-header.bg-primary.text-white
+              h5.mb-0 Register Vehicle (Check-In)
+            .card-body
+              form(action="/vehicles/checkin", method="POST")
+                .row.mb-3
+                  .col
+                    label.form-label Plate Number
+                    input.form-control(type="text", name="plateNumber", required)
+                  .col
+                    label.form-label Vehicle Type
+                    select.form-select(name="vehicleType")
+                      option(value="car") Car
+                      option(value="bike") Bike
+                      option(value="truck") Truck
+                .row.mb-3
+                  .col
+                    label.form-label Driver Name
+                    input.form-control(type="text", name="driverName")
+                  .col
+                    label.form-label Phone Number
+                    input.form-control(type="text", name="phone")
+                button.btn.btn-success(type="submit") Check In Vehicle
+
+          // CHECK-OUT SECTION
+          section#checkout.card.mb-4.shadow-sm
+            .card-header.bg-warning
+              h5.mb-0 Sign-Out Vehicle
+            .card-body
+              form(action="/vehicles/checkout", method="POST")
+                .row.mb-3
+                  .col
+                    label.form-label Plate Number
+                    input.form-control(type="text", name="plateNumber", required)
+                  .col
+                    label.form-label Parking Duration (auto or manual)
+                    input.form-control(type="text", name="duration", placeholder="Optional")
+                button.btn.btn-danger(type="submit") Check Out Vehicle
+
+          // RECEIPT SECTION
+          section#receipt.card.shadow-sm
+            .card-header.bg-success.text-white
+              h5.mb-0 Receipt
+            .card-body
+              if receipt
+                .border.p-3.mb-3
+                  h6.text-center Parking Receipt
+                  hr
+                  p
+                    strong Plate:
+                    |  #{receipt.plateNumber}
+                  p
+                    strong Vehicle Type:
+                    |  #{receipt.vehicleType}
+                  p
+                    strong Check-In:
+                    |  #{receipt.checkInTime}
+                  p
+                    strong Check-Out:
+                    |  #{receipt.checkOutTime}
+                  p
+                    strong Amount Paid:
+                    |  UGX #{receipt.amount}
+                  hr
+                  button.btn.btn-outline-primary(onclick="window.print()") Print Receipt
+              else
+                p.text-muted No receipt generated yet.
+
+    script(src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js")

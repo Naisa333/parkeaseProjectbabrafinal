@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parkease — Manager Users</title>
+ <link rel="stylesheet" href="/public/css/stylesusers.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand__logo">M</div>
+        <div class="brand__text">
+          <p class="brand__title">Manager tools</p>
+          <p class="brand__subtitle">User administration</p>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Sidebar navigation">
+        <a href="admin-dashboard.html">Admin dashboard</a>
+        <button type="button" id="logoutButton">Logout</button>
+      </nav>
+
+      <div class="sidebar-cta">
+        <p style="margin:0;font-weight:700;color:white;">Manage user accounts</p>
+        <p style="margin:8px 0 0;color:rgba(255,255,255,0.72);font-size:0.92rem;">Add, edit, and review manager user access.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="header">
+        <div class="header-left">
+          <h1>Manager Users</h1>
+          <p>See current users, roles, and account status. Add new manager users quickly with the popup form.</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn-primary" id="addUserButton">Add user</button>
+          <button class="btn-secondary" id="refreshButton">Refresh</button>
+        </div>
+      </section>
+
+      <section class="status-grid" aria-label="User summary">
+        <div class="status-card">
+          <span>Total users</span>
+          <span id="totalUsers">6</span>
+        </div>
+        <div class="status-card">
+          <span>Active</span>
+          <span id="activeUsers">5</span>
+        </div>
+        <div class="status-card">
+          <span>Administrators</span>
+          <span id="adminUsers">2</span>
+        </div>
+      </section>
+
+      <div class="table-wrap" aria-label="Manager users table">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="usersTable">
+            <tr>
+              <td>Grace Achieng</td>
+              <td>grace@example.com</td>
+              <td>Admin</td>
+              <td><span class="badge badge-active">Active</span></td>
+            </tr>
+            <tr>
+              <td>Samuel Opiyo</td>
+              <td>samuel@example.com</td>
+              <td>Manager</td>
+              <td><span class="badge badge-active">Active</span></td>
+            </tr>
+            <tr>
+              <td>Joy Namata</td>
+              <td>joy@example.com</td>
+              <td>Attendant</td>
+              <td><span class="badge badge-inactive">Inactive</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 id="modalTitle">Add user</h2>
+        <button class="btn-secondary" id="closeModalButton" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">method: POST, action=
+          <div class="field">
+            <label for="fullName">Full name</label>
+            <input id="fullName" name="fullName" type="text" placeholder="Jane Doe" />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="user@example.com" />
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" placeholder="+256700000000" />
+          </div>
+          <div class="field">
+            <label for="role">Role</label>
+            <select id="role" name="role">
+              <option value="">Select role</option>
+              <option value="Admin">Admin</option>
+              <option value="Manager">Manager</option>
+              <option value="Attendant">Attendant</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" placeholder="Enter password" />
+          </div>
+          <div class="field">
+            <label for="confirmPassword">Confirm password</label>
+            <input id="confirmPassword" name="confirmPassword" type="password" placeholder="Confirm password" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        bubutton class="btn-secondary" id="cancelUserButton" type="button">Cancel</button>
+        <tton class="btn-primary" id="saveUserButton" type="button">Save user</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="public/js/managers-users.js"></script>
+</body>
+</html>
